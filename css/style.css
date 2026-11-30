@@ -670,3 +670,8 @@ body.no-scroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   .js .fact[data-reveal] dt::after, .js .impact__item[data-reveal]::before { transform: none !important; }
 }
+
+/* Botões lado a lado + nota */
+.btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn-note { margin-top: 10px; font-size: 13px; color: var(--gray-2); }
+@media (max-width: 640px) { .btn-row .btn { width: 100%; } }
