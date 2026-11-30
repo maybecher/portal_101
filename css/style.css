@@ -675,3 +675,33 @@ body.no-scroll { overflow: hidden; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .btn-note { margin-top: 10px; font-size: 13px; color: var(--gray-2); }
 @media (max-width: 640px) { .btn-row .btn { width: 100%; } }
+
+/* ---------- Competições: versão compacta ---------- */
+.comp__head { margin-bottom: 40px; gap: 48px; }
+.comp .facts { grid-template-columns: repeat(4, 1fr); margin-bottom: 48px; }
+.comp .fact { padding: 18px 20px; }
+.comp .fact dt { font-size: 24px; margin-bottom: 6px; }
+.comp .fact dt::after { margin-top: 8px; }
+.comp .fact dd { font-size: 13px; }
+.path__node { margin-bottom: 16px; }
+.path__title { margin-bottom: 12px; }
+.comp .impact { gap: 32px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-1); }
+.comp .impact__item { display: flex; gap: 16px; background: none; border: 0; padding: 0; overflow: visible; }
+.comp .impact__item::before { display: none; }
+.comp .impact__icon { width: 30px; height: 30px; margin: 2px 0 0; }
+.comp .impact__title { font-size: 16px; margin-bottom: 4px; }
+.comp .impact__item p { font-size: 14px; }
+.comp .comp__bottom { margin-top: 48px; gap: 40px; }
+.comp .comp__sub { font-size: 18px; margin-bottom: 16px; }
+.comp .comp__card--band { margin-top: 40px; padding: 26px 32px; }
+.comp .comp__card--band .comp__card-big { font-size: 22px; margin-bottom: 4px; }
+.comp.section { padding: 88px 0; }
+
+@media (max-width: 1100px) {
+  .comp .facts { grid-template-columns: repeat(2, 1fr); }
+  .comp .impact { grid-template-columns: 1fr; gap: 20px; }
+}
+@media (max-width: 640px) {
+  .comp.section { padding: 64px 0; }
+  .comp .comp__card--band { padding: 24px 20px; }
+}
