@@ -678,7 +678,7 @@ body.no-scroll { overflow: hidden; }
 
 /* ---------- Competições: versão compacta ---------- */
 .comp__head { margin-bottom: 40px; gap: 48px; }
-.comp .facts { grid-template-columns: repeat(4, 1fr); margin-bottom: 48px; }
+.comp .facts { grid-template-columns: repeat(4, 1fr); margin-bottom: 0; }
 .comp .fact { padding: 18px 20px; }
 .comp .fact dt { font-size: 24px; margin-bottom: 6px; }
 .comp .fact dt::after { margin-top: 8px; }
