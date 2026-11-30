@@ -259,6 +259,21 @@ const FIC_AREAS = [
     counters.forEach(el => { el.textContent = format(0, el); countObs.observe(el); });
   }
 
+  /* ---------- Vetores (engrenagens e listras) desenhados ao entrar na tela ---------- */
+  const vectors = $$('.vec-gear, .vec-ticks').filter(el => !el.closest('.hero'));
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    vectors.forEach(el => el.classList.add('is-drawn'));
+  } else {
+    const vecObs = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-drawn');
+        obs.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+    vectors.forEach(el => vecObs.observe(el));
+  }
+
   /* ---------- Modal dos cursos FIC ---------- */
   const modal = $('#fic-modal');
   const box = $('.modal__box', modal);

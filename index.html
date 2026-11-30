@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=4">
+  <link rel="stylesheet" href="css/style.css?v=6">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -28,27 +28,50 @@
 
   <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
     <defs>
-      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.4 1 4 3.4 4 6.5"/></symbol>
-      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/></symbol>
-      <symbol id="i-board" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4M7 9h6M7 12h10"/></symbol>
-      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
-      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 2v4M17 4h4"/></symbol>
-      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.5"/><path d="M11.4 6L5 21M12.6 6L19 21M7.5 15h9"/></symbol>
-      <symbol id="i-robot" viewBox="0 0 24 24"><path d="M3 21h10M8 21v-3"/><circle cx="8" cy="16" r="2"/><path d="M9 14.3L11.6 9.6"/><circle cx="12.4" cy="8" r="1.8"/><path d="M14 7.2l4.5-2.2M18.5 3v4.5M18.5 5H21"/></symbol>
-      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h8l-1 8 9-12h-8z"/></symbol>
-      <symbol id="i-chair" viewBox="0 0 24 24"><path d="M5 11V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M3 11h18v6H3zM5 17v3M19 17v3"/></symbol>
-      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 9.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9V3M7.5 15h9"/></symbol>
-      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16v-7"/></symbol>
-      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-5-4-7-5-12-2 3-3 5-3 7-1-1-2-2-2-4-2 2-4 5-4 9 0 4 3 7 7 7z"/></symbol>
-      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5zM9 12l2 2 4-4"/></symbol>
-      <symbol id="i-check" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5"/></symbol>
-      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
-      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
-      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
-      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
-      <symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
-      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"/></symbol>
-      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle pathLength="1" cx="9" cy="8" r="3.5"/><path pathLength="1" d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.4 1 4 3.4 4 6.5"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path pathLength="1" d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/></symbol>
+      <symbol id="i-board" viewBox="0 0 24 24"><path pathLength="1" d="M3 4h18v12H3zM8 20h8M12 16v4M7 9h6M7 12h10"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="12" r="3"/><circle pathLength="1" cx="12" cy="12" r="7"/><path pathLength="1" d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path pathLength="1" d="M11 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 2v4M17 4h4"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="4.5" r="1.5"/><path pathLength="1" d="M11.4 6L5 21M12.6 6L19 21M7.5 15h9"/></symbol>
+      <symbol id="i-robot" viewBox="0 0 24 24"><path pathLength="1" d="M3 21h10M8 21v-3"/><circle pathLength="1" cx="8" cy="16" r="2"/><path pathLength="1" d="M9 14.3L11.6 9.6"/><circle pathLength="1" cx="12.4" cy="8" r="1.8"/><path pathLength="1" d="M14 7.2l4.5-2.2M18.5 3v4.5M18.5 5H21"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path pathLength="1" d="M13 2L4 14h8l-1 8 9-12h-8z"/></symbol>
+      <symbol id="i-chair" viewBox="0 0 24 24"><path pathLength="1" d="M5 11V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M3 11h18v6H3zM5 17v3M19 17v3"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path pathLength="1" d="M9 3h6M10 3v6l-5.2 9.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9V3M7.5 15h9"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path pathLength="1" d="M3 3v18h18M7 16v-4M12 16V8M17 16v-7"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path pathLength="1" d="M12 22c4 0 7-3 7-7 0-5-4-7-5-12-2 3-3 5-3 7-1-1-2-2-2-4-2 2-4 5-4 9 0 4 3 7 7 7z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path pathLength="1" d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5zM9 12l2 2 4-4"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path pathLength="1" d="M4 12.5l5 5L20 6.5"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="9" r="6"/><path pathLength="1" d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="12" r="9"/><path pathLength="1" d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path pathLength="1" d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle pathLength="1" cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path pathLength="1" d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+      <symbol id="i-mail" viewBox="0 0 24 24"><path pathLength="1" d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path pathLength="1" d="M4 20l1.5-4A8 8 0 1 1 9 19.5z"/></symbol>
+      <symbol id="v-gear" viewBox="0 0 200 200">
+        <circle pathLength="1" cx="100" cy="100" r="64"/>
+        <circle pathLength="1" cx="100" cy="100" r="42"/>
+        <circle pathLength="1" cx="100" cy="100" r="14"/>
+        <circle pathLength="1" cx="128" cy="100" r="5"/><circle pathLength="1" cx="72" cy="100" r="5"/>
+        <circle pathLength="1" cx="100" cy="128" r="5"/><circle pathLength="1" cx="100" cy="72" r="5"/>
+        <path pathLength="1" d="M93 37V22h14v15"/>
+        <path pathLength="1" d="M93 37V22h14v15" transform="rotate(30 100 100)"/>
+        <path pathLength="1" d="M93 37V22h14v15" transform="rotate(60 100 100)"/>
+        <path pathLength="1" d="M93 37V22h14v15" transform="rotate(90 100 100)"/>
+        <path pathLength="1" d="M93 37V22h14v15" transform="rotate(120 100 100)"/>
+        <path pathLength="1" d="M93 37V22h14v15" transform="rotate(150 100 100)"/>
+        <path pathLength="1" d="M93 37V22h14v15" transform="rotate(180 100 100)"/>
+        <path pathLength="1" d="M93 37V22h14v15" transform="rotate(210 100 100)"/>
+        <path pathLength="1" d="M93 37V22h14v15" transform="rotate(240 100 100)"/>
+        <path pathLength="1" d="M93 37V22h14v15" transform="rotate(270 100 100)"/>
+        <path pathLength="1" d="M93 37V22h14v15" transform="rotate(300 100 100)"/>
+        <path pathLength="1" d="M93 37V22h14v15" transform="rotate(330 100 100)"/>
+        <path pathLength="1" class="v-thin" d="M100 2v196M2 100h196"/>
+      </symbol>
+      <symbol id="i-layers" viewBox="0 0 24 24"><path pathLength="1" d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5M3 17.5l9 5 9-5"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><path pathLength="1" d="M3 4h18v12H3zM8 20h8M12 16v4M9 9l2 2 4-4"/></symbol>
+      <symbol id="i-building" viewBox="0 0 24 24"><path pathLength="1" d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6M9 11h1M14 11h1"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path pathLength="1" d="M12 5v14M5 12h14"/></symbol>
     </defs>
   </svg>
 
@@ -67,6 +90,7 @@
           <li><a href="#solucoes" class="nav__link">Soluções</a></li>
           <li><a href="#como-funciona" class="nav__link">Como funciona</a></li>
           <li><a href="#por-que" class="nav__link">Por que nós</a></li>
+          <li><a href="#competicoes" class="nav__link">Competições</a></li>
           <li><a href="#duvidas" class="nav__link">Dúvidas</a></li>
         </ul>
         <a href="#contato" class="btn btn--red nav__cta"><span>Fale com a gente</span></a>
@@ -91,7 +115,9 @@
             <a href="#solucoes" class="btn btn--outline"><span>Ver soluções</span></a>
           </div>
         </div>
-        <figure class="hero__media hero__anim" style="--i:2" data-img>
+        <figure class="hero__media" data-img data-wipe>
+          <svg class="vec-gear hero__gear" aria-hidden="true" focusable="false"><use href="#v-gear"/></svg>
+          <span class="vec-ticks hero__ticks" aria-hidden="true"></span>
           <img src="assets/img/fachada.jpg" alt="Fachada da Escola SENAI Roberto Simonsen, com o letreiro &quot;SENAI Escola Roberto Simonsen&quot;" fetchpriority="high" width="1500" height="863">
           <figcaption class="hero__badge"><strong>Desde 1943</strong> formando quem opera, mantém e inova nas fábricas de São Paulo</figcaption>
         </figure>
@@ -108,7 +134,8 @@
     </section>
 
     <!-- ========== O QUE SUA EMPRESA PRECISA ========== -->
-    <section class="section section--light" id="solucoes" aria-labelledby="solucoes-title">
+    <section class="section section--light solutions-sec" id="solucoes" aria-labelledby="solucoes-title">
+      <span class="vec-ticks solutions-sec__ticks" aria-hidden="true"></span>
       <div class="container">
         <header class="section-head" data-reveal>
           <p class="eyebrow">Soluções para empresas</p>
@@ -123,7 +150,7 @@
             <a href="#aprendizes" class="need card-hover">
               <svg class="icon need__icon" aria-hidden="true"><use href="#i-users"/></svg>
               <h3 class="need__title">Contratar aprendizes</h3>
-              <p class="need__text">Cumpra a cota de aprendizagem com jovens já em formação industrial.</p>
+              <p class="need__text">Jovens em formação industrial que aprendem na prática dentro da sua empresa.</p>
               <span class="need__more">Como funciona <span class="arrow" aria-hidden="true">→</span></span>
             </a>
           </li>
@@ -139,8 +166,8 @@
             <a href="#treinamento" class="need card-hover">
               <svg class="icon need__icon" aria-hidden="true"><use href="#i-board"/></svg>
               <h3 class="need__title">Treinar minha equipe</h3>
-              <p class="need__text">Cursos rápidos e turmas fechadas, na escola ou dentro da sua empresa.</p>
-              <span class="need__more">Ver áreas <span class="arrow" aria-hidden="true">→</span></span>
+              <p class="need__text">Cursos rápidos, turmas in company, formação técnica e ensino superior.</p>
+              <span class="need__more">Ver formatos <span class="arrow" aria-hidden="true">→</span></span>
             </a>
           </li>
           <li data-reveal>
@@ -161,14 +188,14 @@
         <div data-reveal>
           <p class="eyebrow">Aprendizagem industrial</p>
           <h2 class="title title--sm" id="aprendizes-title">
-            <span class="t-strong">CUMPRA A COTA</span>
-            <span class="t-light">com quem já está aprendendo a profissão.</span>
+            <span class="t-strong">APRENDIZES</span>
+            <span class="t-light">que crescem junto com a sua empresa.</span>
           </h2>
-          <p class="lead">A Lei da Aprendizagem exige que empresas de médio e grande porte tenham aprendizes. Com o SENAI, eles chegam com formação industrial de verdade e voltam à escola para seguir aprendendo, o que faz deles futuros profissionais da sua equipe.</p>
+          <p class="lead">Um programa de aprendizagem bem feito forma, desde cedo, profissionais que já conhecem a cultura e os processos da sua empresa. Com o SENAI, os jovens chegam com base técnica e seguem aprendendo na escola enquanto praticam com você. Assim sua empresa também atende à Lei da Aprendizagem.</p>
           <ul class="checks">
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Formação teórica e prática feita pelo SENAI</li>
             <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Jovens selecionados e acompanhados pela escola</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Apoio para enquadrar a cota da sua empresa</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Orientação sobre a Lei da Aprendizagem</li>
           </ul>
           <a href="#contato" class="btn btn--red" data-interest="Contratar aprendizes"><span>Quero contratar aprendizes</span></a>
         </div>
@@ -180,7 +207,7 @@
             <li>Mecânico de Manutenção</li>
             <li>Mecânico de Usinagem</li>
           </ul>
-          <div class="panel__photo" data-img>
+          <div class="panel__photo" data-img data-wipe>
             <img src="assets/img/laboratorio-robotica.jpg" alt="Dois alunos de óculos de proteção e uniforme SESI SENAI trabalhando em uma bancada de equipamentos" loading="lazy" width="480" height="480">
           </div>
         </aside>
@@ -219,14 +246,47 @@
     <!-- ========== TREINAMENTO (FIC) ========== -->
     <section class="section" id="treinamento" aria-labelledby="treinamento-title">
       <div class="container">
-        <div class="section-head section-head--row" data-reveal>
+        <header class="section-head" data-reveal>
+          <p class="eyebrow">Capacitação da sua equipe</p>
+          <h2 class="title title--sm" id="treinamento-title">
+            <span class="t-strong">TREINE SUA EQUIPE</span>
+            <span class="t-light">do curso rápido à formação completa.</span>
+          </h2>
+          <p class="lead">Cada empresa tem um momento. Por isso a capacitação pode ser pontual, contínua ou de longo prazo, na escola, na sua fábrica ou a distância.</p>
+        </header>
+
+        <ul class="formats" data-stagger>
+          <li class="format card-hover" data-reveal>
+            <svg class="icon format__icon" aria-hidden="true"><use href="#i-clock"/></svg>
+            <h3 class="format__title">Cursos rápidos</h3>
+            <p>Qualificação e aperfeiçoamento em <strong><span data-fic-total>109</span> cursos</strong>, para resolver uma necessidade agora.</p>
+          </li>
+          <li class="format card-hover" data-reveal>
+            <svg class="icon format__icon" aria-hidden="true"><use href="#i-building"/></svg>
+            <h3 class="format__title">Turmas in company</h3>
+            <p>Turma fechada para a sua equipe, com conteúdo e horário ajustados ao seu processo, na escola ou na sua empresa.</p>
+          </li>
+          <li class="format card-hover" data-reveal>
+            <svg class="icon format__icon" aria-hidden="true"><use href="#i-gear"/></svg>
+            <h3 class="format__title">Formação técnica</h3>
+            <p>Cursos técnicos para colaboradores que vão assumir funções mais complexas na operação e na manutenção.</p>
+          </li>
+          <li class="format card-hover" data-reveal>
+            <svg class="icon format__icon" aria-hidden="true"><use href="#i-cap"/></svg>
+            <h3 class="format__title">Ensino superior</h3>
+            <p>A Faculdade de Tecnologia SENAI Roberto Simonsen ajuda a desenvolver lideranças técnicas.</p>
+          </li>
+          <li class="format card-hover" data-reveal>
+            <svg class="icon format__icon" aria-hidden="true"><use href="#i-monitor"/></svg>
+            <h3 class="format__title">Cursos a distância</h3>
+            <p>Opções EAD para equipes em turnos ou espalhadas por várias unidades.</p>
+          </li>
+        </ul>
+
+        <div class="catalog-head" data-reveal>
           <div>
-            <p class="eyebrow">Qualificação da sua equipe</p>
-            <h2 class="title title--sm" id="treinamento-title">
-              <span class="t-strong"><span data-fic-total>109</span> CURSOS</span>
-              <span class="t-light">em <span data-fic-areas>9</span> áreas, na escola ou na sua empresa.</span>
-            </h2>
-            <p class="lead">Turmas abertas ou fechadas só para a sua equipe (in company), com conteúdo e horário ajustados à rotina da fábrica. Clique numa área para ver todos os cursos.</p>
+            <h3 class="catalog-head__title">Catálogo de cursos rápidos <span><span data-fic-total>109</span> cursos em <span data-fic-areas>9</span> áreas</span></h3>
+            <p>Clique numa área para ver a lista completa.</p>
           </div>
           <a href="#contato" class="btn btn--red" data-interest="Treinar minha equipe"><span>Pedir turma in company</span></a>
         </div>
@@ -283,7 +343,8 @@
 
     <!-- ========== SERVIÇOS TÉCNICOS ========== -->
     <!-- Ajuste os serviços abaixo conforme o portfólio real da unidade -->
-    <section class="section section--dark" id="servicos" aria-labelledby="servicos-title">
+    <section class="section section--dark services-sec" id="servicos" aria-labelledby="servicos-title">
+      <svg class="vec-gear services-sec__gear" aria-hidden="true" focusable="false"><use href="#v-gear"/></svg>
       <div class="container">
         <header class="section-head" data-reveal>
           <p class="eyebrow eyebrow--inverse">Serviços técnicos</p>
@@ -333,7 +394,7 @@
           <li class="step" data-reveal>
             <span class="step__num">1</span>
             <h3 class="step__title">Conte sua necessidade</h3>
-            <p>Preencha o formulário ou ligue. Pode ser uma vaga, a cota de aprendizes, um treinamento ou um problema técnico.</p>
+            <p>Preencha o formulário ou ligue. Pode ser uma vaga, um programa de aprendizes, um treinamento ou um problema técnico.</p>
           </li>
           <li class="step" data-reveal>
             <span class="step__num">2</span>
@@ -376,20 +437,82 @@
             </li>
             <li class="why__item" data-reveal>
               <svg class="icon why__icon" aria-hidden="true"><use href="#i-award"/></svg>
-              <div><h3>Campeões em competições técnicas</h3><p>Ex-aluno ouro mundial na WorldSkills de Leipzig (2013). O SENAI-SP foi campeão da WorldSkills Brasil 2025 com 42 medalhas, e o Brasil ficou em 2º lugar geral em Xangai 2026.</p></div>
+              <div><h3>Campeões em competições técnicas</h3><p>Alunos e ex-alunos com medalhas no SP Skills, na WorldSkills Brasil e no mundial. <a href="#competicoes" class="inline-link">Veja os resultados</a>.</p></div>
             </li>
           </ul>
           <div class="why__photos" data-reveal>
-            <figure class="why__photo why__photo--a" data-img>
-              <img src="assets/img/worldskills-brasil.jpg" alt="Competidora da delegação brasileira concentrada no computador durante a prova da WorldSkills" loading="lazy" width="1400" height="700">
-            </figure>
-            <figure class="why__photo why__photo--b" data-img>
+            <figure class="why__photo why__photo--b" data-img data-wipe>
+              <svg class="vec-gear why__gear" aria-hidden="true" focusable="false"><use href="#v-gear"/></svg>
               <img src="assets/img/fachada.jpg" alt="Prédio histórico da escola na Rua Monsenhor Andrade, 298, no Brás" loading="lazy" width="1500" height="863">
               <figcaption class="tag">Rua Monsenhor Andrade, 298 · Brás</figcaption>
             </figure>
           </div>
         </div>
         <p class="source">Dados de empregabilidade: Pesquisa de Acompanhamento de Egressos do SENAI, painel 2023–2025.</p>
+      </div>
+    </section>
+
+    <!-- ========== COMPETIÇÕES ========== -->
+    <section class="section section--dark comp" id="competicoes" aria-labelledby="comp-title">
+      <span class="vec-ticks vec-ticks--dark comp__ticks" aria-hidden="true"></span>
+      <div class="container">
+        <div class="comp__head">
+          <header data-reveal>
+            <p class="eyebrow eyebrow--inverse">Competições técnicas</p>
+            <h2 class="title title--sm title--inverse" id="comp-title">
+              <span class="t-strong">DO SP SKILLS</span>
+              <span class="t-light">ao pódio mundial.</span>
+            </h2>
+            <p class="lead lead--inverse">A Roberto Simonsen prepara alunos para as competições de educação profissional. A trajetória começa no SP Skills, a etapa estadual do SENAI-SP, passa pela WorldSkills Brasil e pode chegar à WorldSkills, o mundial da educação profissional. Quem chega lá é o tipo de profissional que toda empresa quer ter.</p>
+          </header>
+          <figure class="comp__photo" data-img data-wipe data-reveal>
+            <img src="assets/img/worldskills-brasil.jpg" alt="Competidora da delegação brasileira concentrada no computador durante a prova da WorldSkills" loading="lazy" width="1400" height="700">
+          </figure>
+        </div>
+
+        <ol class="path" data-reveal>
+          <li class="path__stage">
+            <span class="path__node" aria-hidden="true">1</span>
+            <p class="path__kicker">Etapa estadual</p>
+            <h3 class="path__title">SP Skills</h3>
+            <p class="path__text">Competição do SENAI-SP que revela os melhores alunos do estado em cada ocupação.</p>
+            <p class="path__result"><strong><span data-count="16">16</span></strong> medalhas da unidade no São Paulo Skills 2013</p>
+          </li>
+          <li class="path__stage">
+            <span class="path__node" aria-hidden="true">2</span>
+            <p class="path__kicker">Etapa nacional</p>
+            <h3 class="path__title">WorldSkills Brasil</h3>
+            <p class="path__text">Reúne os campeões estaduais de todo o país e define quem representa o Brasil.</p>
+            <p class="path__result"><strong><span data-count="42">42</span></strong> medalhas: SENAI-SP campeão em 2025</p>
+          </li>
+          <li class="path__stage">
+            <span class="path__node" aria-hidden="true">3</span>
+            <p class="path__kicker">Etapa mundial</p>
+            <h3 class="path__title">WorldSkills</h3>
+            <p class="path__text">O mundial da educação profissional, com 89 países no movimento.</p>
+            <p class="path__result"><strong>2º</strong> lugar geral do Brasil em Xangai 2026</p>
+          </li>
+        </ol>
+
+        <div class="comp__bottom">
+          <div data-reveal>
+            <h3 class="comp__sub">O que isso significa para a sua empresa</h3>
+            <ul class="checks checks--inverse">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Talentos já testados sob pressão, no nível de competição</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Sua marca associada a resultados estaduais, nacionais e mundiais</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Seus equipamentos e insumos usados na preparação dos competidores</li>
+            </ul>
+          </div>
+          <div class="comp__card" data-reveal>
+            <svg class="icon comp__card-icon" aria-hidden="true"><use href="#i-award"/></svg>
+            <p class="comp__card-big">Ouro mundial</p>
+            <p>Um ex-aluno da unidade ganhou o ouro na WorldSkills de Leipzig, em 2013.</p>
+            <div class="comp__actions">
+              <a href="#contato" class="btn btn--white" data-interest="Patrocínio ou Olimpíada"><span>Quero patrocinar</span></a>
+              <a href="https://maybecher.github.io/team_101/index.html" class="btn btn--ghost" target="_blank" rel="noopener"><span>Conheça o Team 1.01</span></a>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -406,8 +529,8 @@
         </header>
         <div class="faq" data-reveal>
           <details class="faq__item">
-            <summary>Minha empresa é obrigada a contratar aprendizes?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
-            <p>Pela Lei da Aprendizagem (Lei 10.097/2000), empresas de médio e grande porte devem ter de 5% a 15% de aprendizes, calculados sobre as funções que exigem formação profissional. Nossa equipe ajuda a entender a cota da sua empresa.</p>
+            <summary>Minha empresa precisa ter aprendizes?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
+            <p>Pela Lei da Aprendizagem (Lei 10.097/2000), empresas de médio e grande porte devem ter de 5% a 15% de aprendizes, calculados sobre as funções que exigem formação profissional. Nossa equipe orienta sua empresa a calcular o número de aprendizes e a montar o programa.</p>
           </details>
           <details class="faq__item">
             <summary>Como funciona a contratação do aprendiz?<svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg></summary>
@@ -429,22 +552,10 @@
       </div>
     </section>
 
-    <!-- ========== PATROCÍNIO ========== -->
-    <section class="sponsor" aria-labelledby="sponsor-title">
-      <div class="container sponsor__inner" data-reveal>
-        <div>
-          <h2 class="sponsor__title" id="sponsor-title">Quer associar sua marca à excelência técnica?</h2>
-          <p>Patrocine um laboratório ou apoie nossos competidores na Olimpíada do Conhecimento e na WorldSkills.</p>
-        </div>
-        <div class="sponsor__actions">
-          <a href="#contato" class="btn btn--white" data-interest="Patrocínio ou Olimpíada"><span>Quero patrocinar</span></a>
-          <a href="https://maybecher.github.io/team_101/index.html" class="btn btn--ghost" target="_blank" rel="noopener"><span>Conheça o Team 1.01</span></a>
-        </div>
-      </div>
-    </section>
 
     <!-- ========== CONTATO ========== -->
     <section class="section contact" id="contato" aria-labelledby="contato-title">
+      <span class="vec-ticks contact__ticks" aria-hidden="true"></span>
       <div class="container contact__grid">
         <div data-reveal>
           <p class="eyebrow">Fale com a equipe de empresas</p>
@@ -537,6 +648,6 @@
     </div>
   </div>
 
-  <script src="js/main.js?v=4" defer></script>
+  <script src="js/main.js?v=6" defer></script>
 </body>
 </html>
