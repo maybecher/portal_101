@@ -1,0 +1,646 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Portal de Parcerias — Escola SENAI Roberto Simonsen</title>
+  <meta name="description" content="Invista na Escola SENAI Roberto Simonsen: contrate aprendizes, patrocine laboratórios, treine sua equipe e associe sua marca à excelência técnica premiada no mundo.">
+  <meta name="theme-color" content="#0F0F0F">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Portal de Parcerias — Escola SENAI Roberto Simonsen">
+  <meta property="og:description" content="Há mais de 80 anos formando os profissionais da indústria paulista. Convidamos sua empresa a investir nos próximos.">
+  <meta property="og:image" content="https://maybecher.github.io/portal_101/assets/img/fachada.png">
+  <meta property="og:url" content="https://maybecher.github.io/portal_101/">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <div class="progress" aria-hidden="true"><span class="progress__bar"></span></div>
+
+  <!-- Ícones (sprite SVG) -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></symbol>
+      <symbol id="i-chip" viewBox="0 0 24 24"><path d="M6 6h12v12H6zM9.5 9.5h5v5h-5zM9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h8l-1 8 9-12h-8z"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9L7 7M17 17l2.1 2.1M4.9 19.1L7 17M17 7l2.1-2.1"/></symbol>
+      <symbol id="i-robot" viewBox="0 0 24 24"><path d="M3 21h10M8 21v-3"/><circle cx="8" cy="16" r="2"/><path d="M9 14.3L11.6 9.6"/><circle cx="12.4" cy="8" r="1.8"/><path d="M14 7.2l4.5-2.2M18.5 3v4.5M18.5 5H21"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.2 9.1A2 2 0 0 0 6.5 21h11a2 2 0 0 0 1.7-2.9L14 9V3M7.5 15h9"/></symbol>
+      <symbol id="i-network" viewBox="0 0 24 24"><path d="M9 2h6v5H9zM2 17h6v5H2zM16 17h6v5h-6zM12 7v5M5 17v-5h14v5"/></symbol>
+      <symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 22V12M21 7l-9 5-9-5"/></symbol>
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M11 4l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 2v4M17 4h4"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="4.5" r="1.5"/><path d="M11.4 6L5 21M12.6 6L19 21M7.5 15h9"/></symbol>
+      <symbol id="i-chair" viewBox="0 0 24 24"><path d="M5 11V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M3 11h18v6H3zM5 17v3M19 17v3"/></symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18M7 16v-4M12 16V8M17 16v-7"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 22c4 0 7-3 7-7 0-5-4-7-5-12-2 3-3 5-3 7-1-1-2-2-2-4-2 2-4 5-4 9 0 4 3 7 7 7z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5zM9 12l2 2 4-4"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c0-4 3-7 7-7s7 3 7 7M16 4.5a3.5 3.5 0 0 1 0 7M18 14.5c2.4 1 4 3.4 4 6.5"/></symbol>
+      <symbol id="i-board" viewBox="0 0 24 24"><path d="M3 4h18v12H3zM8 20h8M12 16v4M7 9h6M7 12h10"/></symbol>
+      <symbol id="i-cap" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5zM6 11v5c3 2 9 2 12 0v-5M22 9v6"/></symbol>
+      <symbol id="i-broadcast" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M8.5 8.5a5 5 0 0 0 0 7M15.5 8.5a5 5 0 0 1 0 7M5.6 5.6a9 9 0 0 0 0 12.8M18.4 5.6a9 9 0 0 1 0 12.8"/></symbol>
+      <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14L7 22l5-3 5 3-1.5-8"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l3 7 7 .5-5.5 4.5 2 7-6.5-4-6.5 4 2-7L2 9.5 9 9z"/></symbol>
+      <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ========== HEADER ========== -->
+  <header class="header" id="topo">
+    <div class="header__inner container">
+      <a href="#inicio" class="brand" aria-label="SENAI Roberto Simonsen — voltar ao início">
+        <span class="brand__logo" data-img><img src="assets/img/senai-logo.png" alt="Logo SENAI" width="96" height="30"></span>
+        <span class="brand__name">ROBERTO SIMONSEN</span>
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="nav" id="menu" aria-label="Navegação principal">
+        <ul class="nav__list">
+          <li><a href="#unidade" class="nav__link">A Unidade</a></li>
+          <li><a href="#numeros" class="nav__link">Números</a></li>
+          <li><a href="#tecnicos" class="nav__link">Técnicos</a></li>
+          <li><a href="#fic" class="nav__link">FIC</a></li>
+          <li><a href="#investir" class="nav__link">Investir</a></li>
+          <li><a href="#olimpiada" class="nav__link">Olimpíada</a></li>
+        </ul>
+        <a href="#contato" class="btn btn--red nav__cta"><span>Seja parceiro</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="conteudo">
+
+    <!-- ========== HERO ========== -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__media" aria-hidden="false">
+        <div class="hero__parallax" data-img>
+          <img class="hero__img" src="assets/img/fachada.png" alt="Fachada do prédio da Escola SENAI Roberto Simonsen, no Brás, em São Paulo" fetchpriority="high">
+        </div>
+        <div class="hero__shade"></div>
+      </div>
+      <div class="hero__content container">
+        <div class="hero__copy">
+          <p class="badge hero__anim" style="--i:0">Desde 1943 · Brás · São Paulo</p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="t-strong hero__anim" style="--i:1">UMA REALIZAÇÃO</span>
+            <span class="t-light hero__anim" style="--i:2">da indústria, para a indústria.</span>
+          </h1>
+          <p class="hero__text hero__anim" style="--i:3">Há mais de 80 anos a Escola SENAI Roberto Simonsen forma os profissionais que operam, mantêm e inovam nas fábricas de São Paulo. Agora, convidamos sua empresa a investir nos próximos.</p>
+          <div class="hero__actions hero__anim" style="--i:4">
+            <a href="#investir" class="btn btn--red"><span>Quero investir</span></a>
+            <!-- Coloque o arquivo da apresentação em assets/apresentacao-parcerias.pdf -->
+            <a href="assets/apresentacao-parcerias.pdf" class="btn btn--ghost" download><span>Baixar apresentação (PDF)</span></a>
+          </div>
+        </div>
+      </div>
+      <div class="hero__stats">
+        <dl class="container stats">
+          <div class="stat"><dt class="stat__value"><span data-count="1943" data-group="false">1943</span></dt><dd class="stat__label">início das atividades, em 2 de agosto</dd></div>
+          <div class="stat"><dt class="stat__value"><span data-count="8">8</span></dt><dd class="stat__label">cursos técnicos</dd></div>
+          <div class="stat"><dt class="stat__value"><span data-count="88.6" data-decimals="1" data-suffix="%">88,6%</span></dt><dd class="stat__label">dos técnicos SENAI-SP ocupados</dd></div>
+          <div class="stat"><dt class="stat__value"><span data-count="31.6" data-decimals="1" data-prefix="+" data-suffix="%">+31,6%</span></dt><dd class="stat__label">de renda média após o curso técnico</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- ========== FAIXA (MARQUEE) ========== -->
+    <section class="band" aria-label="Destaques da escola">
+      <div class="band__ticks band__ticks--l pattern-ticks" aria-hidden="true"></div>
+      <div class="marquee">
+        <ul class="marquee__track">
+          <li>Tão antiga quanto o SENAI-SP</li>
+          <li>Pioneira em ferramentaria na América do Sul</li>
+          <li>Serviços técnicos às empresas</li>
+          <li aria-hidden="true">Tão antiga quanto o SENAI-SP</li>
+          <li aria-hidden="true">Pioneira em ferramentaria na América do Sul</li>
+          <li aria-hidden="true">Serviços técnicos às empresas</li>
+        </ul>
+      </div>
+      <div class="band__ticks band__ticks--r pattern-ticks" aria-hidden="true"></div>
+    </section>
+
+    <!-- ========== 01 A UNIDADE ========== -->
+    <section class="section section--white" id="unidade" aria-labelledby="unidade-title">
+      <div class="container">
+        <div class="split">
+          <div data-reveal>
+            <p class="eyebrow">01 — A Unidade</p>
+            <h2 class="title" id="unidade-title">
+              <span class="t-strong">83 ANOS</span>
+              <span class="t-light">formando a indústria paulista.</span>
+            </h2>
+            <p class="lead">A Escola SENAI Roberto Simonsen começou suas atividades em <strong>2 de agosto de 1943</strong>. O prédio, projetado por Arnaldo Dumont Villares e Ricardo Severo, foi construído entre 1943 e 1949 e segue como referência no Brás.</p>
+            <p>Hoje a unidade oferece cursos técnicos, aprendizagem industrial, qualificação profissional e serviços técnicos especializados para empresas.</p>
+          </div>
+          <aside class="patron" data-reveal>
+            <div class="patron__hatch pattern-hatch" aria-hidden="true"></div>
+            <p class="patron__tag">Patrono</p>
+            <p class="patron__name">Roberto Simonsen</p>
+            <p class="patron__years">1889–1948</p>
+            <p class="patron__text">Industrial, um dos fundadores da FIESP e participante ativo da criação do SENAI.</p>
+          </aside>
+        </div>
+
+        <ol class="timeline" data-stagger>
+          <li class="timeline__item" data-reveal><span class="timeline__year">1943</span><span class="timeline__text">Início das atividades</span></li>
+          <li class="timeline__item" data-reveal><span class="timeline__year">1949</span><span class="timeline__text">Prédio de 4 pavimentos concluído</span></li>
+          <li class="timeline__item" data-reveal><span class="timeline__year">1962</span><span class="timeline__text">Primeiro curso de ferramentaria da América do Sul</span></li>
+          <li class="timeline__item" data-reveal><span class="timeline__year">2018</span><span class="timeline__text">Nota 4 no Conceito Institucional do MEC</span></li>
+          <li class="timeline__item timeline__item--now" data-reveal><span class="timeline__year">HOJE</span><span class="timeline__text">8 técnicos, aprendizagem e FIC</span></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== 02 NÚMEROS ========== -->
+    <section class="section section--dark pattern-dots" id="numeros" aria-labelledby="numeros-title">
+      <div class="container">
+        <div data-reveal>
+          <p class="eyebrow eyebrow--tag">02 — Números</p>
+          <h2 class="title title--inverse" id="numeros-title">
+            <span class="t-strong">RESULTADO</span>
+            <span class="t-light">que a indústria mede.</span>
+          </h2>
+        </div>
+
+        <dl class="kpis" data-stagger>
+          <div class="kpi" data-reveal><dt class="kpi__value"><span data-count="88.6" data-decimals="1" data-suffix="%">88,6%</span></dt><dd class="kpi__label">dos técnicos SENAI-SP ocupados</dd></div>
+          <div class="kpi" data-reveal><dt class="kpi__value"><span data-count="82.6" data-decimals="1" data-suffix="%">82,6%</span></dt><dd class="kpi__label">dos aprendizes SENAI-SP ocupados</dd></div>
+          <div class="kpi" data-reveal><dt class="kpi__value"><span data-count="75" data-suffix="%">75%</span></dt><dd class="kpi__label">dos técnicos empregados com carteira assinada (Brasil)</dd></div>
+          <div class="kpi" data-reveal><dt class="kpi__value"><span data-count="1" data-suffix=" mi+">1 mi+</span></dt><dd class="kpi__label">matrículas por ano na rede <span class="nowrap">SENAI-SP</span></dd></div>
+        </dl>
+
+        <div class="charts" data-stagger>
+          <figure class="chart" data-reveal data-chart>
+            <figcaption class="chart__title">Empregabilidade de técnicos SENAI</figcaption>
+            <ul class="hbars">
+              <li class="hbar" tabindex="0" data-tip="Brasil · painel 2021–2023: 84,4% empregados">
+                <span class="hbar__label">Brasil 2021–23</span>
+                <span class="hbar__track"><span class="hbar__fill" style="--v:84.4"></span></span>
+                <span class="hbar__value">84,4%</span>
+              </li>
+              <li class="hbar" tabindex="0" data-tip="Brasil · painel 2022–2024: 85,6% empregados">
+                <span class="hbar__label">Brasil 2022–24</span>
+                <span class="hbar__track"><span class="hbar__fill" style="--v:85.6"></span></span>
+                <span class="hbar__value">85,6%</span>
+              </li>
+              <li class="hbar" tabindex="0" data-tip="Brasil · painel 2023–2025: 86,7% empregados">
+                <span class="hbar__label">Brasil 2023–25</span>
+                <span class="hbar__track"><span class="hbar__fill" style="--v:86.7"></span></span>
+                <span class="hbar__value">86,7%</span>
+              </li>
+              <li class="hbar hbar--hl" tabindex="0" data-tip="SENAI-SP · painel 2023–2025: 88,6% empregados">
+                <span class="hbar__label">SENAI-SP 2023–25</span>
+                <span class="hbar__track"><span class="hbar__fill" style="--v:88.6"></span></span>
+                <span class="hbar__value">88,6%</span>
+              </li>
+            </ul>
+            <div class="hbars__axis" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+          </figure>
+
+          <figure class="chart" data-reveal data-chart>
+            <figcaption class="chart__title">Aprendizes empregados por estado (%)</figcaption>
+            <div class="vbars">
+              <div class="vbar" style="--v:91.6" tabindex="0" data-tip="Santa Catarina: 91,6% dos aprendizes empregados"><span class="vbar__col"><span class="vbar__fill"></span><span class="vbar__value">91,6</span></span><span class="vbar__label">SC</span></div>
+              <div class="vbar" style="--v:90.5" tabindex="0" data-tip="Minas Gerais: 90,5% dos aprendizes empregados"><span class="vbar__col"><span class="vbar__fill"></span><span class="vbar__value">90,5</span></span><span class="vbar__label">MG</span></div>
+              <div class="vbar vbar--hl" style="--v:89.1" tabindex="0" data-tip="São Paulo: 89,1% dos aprendizes empregados"><span class="vbar__col"><span class="vbar__fill"></span><span class="vbar__value">89,1</span></span><span class="vbar__label">SP</span></div>
+              <div class="vbar" style="--v:87.5" tabindex="0" data-tip="Rio de Janeiro: 87,5% dos aprendizes empregados"><span class="vbar__col"><span class="vbar__fill"></span><span class="vbar__value">87,5</span></span><span class="vbar__label">RJ</span></div>
+              <div class="vbar" style="--v:86.4" tabindex="0" data-tip="Paraná: 86,4% dos aprendizes empregados"><span class="vbar__col"><span class="vbar__fill"></span><span class="vbar__value">86,4</span></span><span class="vbar__label">PR</span></div>
+            </div>
+          </figure>
+
+          <figure class="chart chart--red" data-reveal data-chart>
+            <div class="ring" tabindex="0" data-tip="SENAI-SP · 88,6% dos técnicos formados estão ocupados">
+              <svg viewBox="0 0 120 120" class="ring__svg" role="img" aria-label="Anel: 88,6% dos técnicos ocupados">
+                <circle cx="60" cy="60" r="52" class="ring__bg"/>
+                <circle cx="60" cy="60" r="52" class="ring__fg" style="--v:88.6"/>
+              </svg>
+              <span class="ring__value"><span data-count="88.6" data-decimals="1" data-suffix="%">88,6%</span></span>
+            </div>
+            <figcaption class="ring__caption">Quase 9 em cada 10 formados já estão no mercado.</figcaption>
+          </figure>
+        </div>
+        <p class="source">Fonte: Pesquisa de Acompanhamento de Egressos do SENAI (painéis 2021–2023 a 2023–2025).</p>
+      </div>
+    </section>
+
+    <!-- ========== 03 CURSOS TÉCNICOS ========== -->
+    <section class="section section--black" id="tecnicos" aria-labelledby="tecnicos-title">
+      <div class="container">
+        <div data-reveal>
+          <p class="eyebrow eyebrow--tag">03 — Cursos técnicos</p>
+          <h2 class="title title--inverse" id="tecnicos-title">
+            <span class="t-strong">CURSOS TÉCNICOS</span>
+            <span class="t-light">para todas as áreas da fábrica.</span>
+          </h2>
+        </div>
+        <ul class="courses" data-stagger>
+          <li class="course card-hover" data-reveal>
+            <svg class="icon course__icon" aria-label="Ícone de código"><use href="#i-code"/></svg>
+            <h3 class="course__name">Desenvolvimento de Sistemas</h3>
+            <p class="course__desc">Software, apps e dados para a indústria conectada.</p>
+            <a href="#contato" class="link-arrow" data-interest="Patrocinar laboratório">Apoiar este curso <span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+          <li class="course card-hover" data-reveal>
+            <svg class="icon course__icon" aria-label="Ícone de circuito integrado"><use href="#i-chip"/></svg>
+            <h3 class="course__name">Eletroeletrônica</h3>
+            <p class="course__desc">Circuitos, comandos e manutenção de equipamentos.</p>
+            <a href="#contato" class="link-arrow" data-interest="Patrocinar laboratório">Apoiar este curso <span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+          <li class="course card-hover" data-reveal>
+            <svg class="icon course__icon" aria-label="Ícone de raio"><use href="#i-bolt"/></svg>
+            <h3 class="course__name">Eletrotécnica</h3>
+            <p class="course__desc">Instalações, máquinas elétricas e energia industrial.</p>
+            <a href="#contato" class="link-arrow" data-interest="Patrocinar laboratório">Apoiar este curso <span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+          <li class="course card-hover" data-reveal>
+            <svg class="icon course__icon" aria-label="Ícone de engrenagem"><use href="#i-gear"/></svg>
+            <h3 class="course__name">Mecânica</h3>
+            <p class="course__desc">Projeto, usinagem e manutenção de sistemas mecânicos.</p>
+            <a href="#contato" class="link-arrow" data-interest="Patrocinar laboratório">Apoiar este curso <span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+          <li class="course card-hover" data-reveal>
+            <svg class="icon course__icon" aria-label="Ícone de braço robótico"><use href="#i-robot"/></svg>
+            <h3 class="course__name">Mecatrônica</h3>
+            <p class="course__desc">Automação, robótica e integração de sistemas.</p>
+            <a href="#contato" class="link-arrow" data-interest="Patrocinar laboratório">Apoiar este curso <span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+          <li class="course card-hover" data-reveal>
+            <svg class="icon course__icon" aria-label="Ícone de frasco de laboratório"><use href="#i-flask"/></svg>
+            <h3 class="course__name">Química</h3>
+            <p class="course__desc">Processos, análises e controle de qualidade.</p>
+            <a href="#contato" class="link-arrow" data-interest="Patrocinar laboratório">Apoiar este curso <span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+          <li class="course card-hover" data-reveal>
+            <svg class="icon course__icon" aria-label="Ícone de rede"><use href="#i-network"/></svg>
+            <h3 class="course__name">Redes de Computadores</h3>
+            <p class="course__desc">Infraestrutura, servidores e segurança de redes.</p>
+            <a href="#contato" class="link-arrow" data-interest="Patrocinar laboratório">Apoiar este curso <span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+          <li class="course card-hover" data-reveal>
+            <svg class="icon course__icon" aria-label="Ícone de cubo 3D"><use href="#i-cube"/></svg>
+            <h3 class="course__name">Manufatura Digital</h3>
+            <p class="course__desc">Simulação, impressão 3D e produção inteligente.</p>
+            <a href="#contato" class="link-arrow" data-interest="Patrocinar laboratório">Apoiar este curso <span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+        </ul>
+
+        <div class="apprentice" data-reveal>
+          <div class="apprentice__hatch pattern-hatch pattern-hatch--light" aria-hidden="true"></div>
+          <h3 class="apprentice__title">Aprendizagem industrial</h3>
+          <ul class="apprentice__list">
+            <li>Eletricista de Manutenção Eletroeletrônica</li>
+            <li>Eletricista Industrial</li>
+            <li>Mecânico de Manutenção</li>
+            <li>Mecânico de Usinagem</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 04 CURSOS FIC ========== -->
+    <section class="section section--light" id="fic" aria-labelledby="fic-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <div>
+            <p class="eyebrow">04 — Cursos FIC</p>
+            <h2 class="title" id="fic-title">
+              <span class="t-strong"><span data-count="109" data-fic-total>109</span> CURSOS</span>
+              <span class="t-light">em <span data-fic-areas>9</span> áreas da indústria.</span>
+            </h2>
+          </div>
+          <a href="#contato" class="btn btn--red" data-interest="Treinamento da equipe"><span>Turma in company →</span></a>
+        </div>
+
+        <ul class="fic" data-stagger>
+          <li data-reveal><button type="button" class="fic__card card-hover" data-area="tecnologia" aria-haspopup="dialog">
+            <svg class="icon fic__icon" aria-hidden="true"><use href="#i-spark"/></svg>
+            <span class="fic__count" data-fic-count>17</span>
+            <span class="fic__name">Tecnologia e IA</span>
+            <span class="fic__ex">IA Generativa · Cloud AI · Data Science</span>
+          </button></li>
+          <li data-reveal><button type="button" class="fic__card card-hover" data-area="mecanica" aria-haspopup="dialog">
+            <svg class="icon fic__icon" aria-hidden="true"><use href="#i-compass"/></svg>
+            <span class="fic__count" data-fic-count>20</span>
+            <span class="fic__name">Mecânica, CAD e Usinagem</span>
+            <span class="fic__ex">AutoCAD · SolidWorks · Torno CNC</span>
+          </button></li>
+          <li data-reveal><button type="button" class="fic__card card-hover" data-area="automacao" aria-haspopup="dialog">
+            <svg class="icon fic__icon" aria-hidden="true"><use href="#i-robot"/></svg>
+            <span class="fic__count" data-fic-count>11</span>
+            <span class="fic__name">Automação e Robótica</span>
+            <span class="fic__ex">CLP · Robótica · Redes Industriais</span>
+          </button></li>
+          <li data-reveal><button type="button" class="fic__card card-hover" data-area="eletrica" aria-haspopup="dialog">
+            <svg class="icon fic__icon" aria-hidden="true"><use href="#i-bolt"/></svg>
+            <span class="fic__count" data-fic-count>12</span>
+            <span class="fic__name">Elétrica e Eletrônica</span>
+            <span class="fic__ex">Comandos · Painéis · Instalações</span>
+          </button></li>
+          <li data-reveal><button type="button" class="fic__card card-hover" data-area="marcenaria" aria-haspopup="dialog">
+            <svg class="icon fic__icon" aria-hidden="true"><use href="#i-chair"/></svg>
+            <span class="fic__count" data-fic-count>14</span>
+            <span class="fic__name">Marcenaria e Mobiliário</span>
+            <span class="fic__ex">Móveis sob medida · Montagem · Promob</span>
+          </button></li>
+          <li data-reveal><button type="button" class="fic__card card-hover" data-area="quimica" aria-haspopup="dialog">
+            <svg class="icon fic__icon" aria-hidden="true"><use href="#i-flask"/></svg>
+            <span class="fic__count" data-fic-count>12</span>
+            <span class="fic__name">Química e Laboratório</span>
+            <span class="fic__ex">Cromatografia · Análises · Cosméticos</span>
+          </button></li>
+          <li data-reveal><button type="button" class="fic__card card-hover" data-area="gestao" aria-haspopup="dialog">
+            <svg class="icon fic__icon" aria-hidden="true"><use href="#i-chart"/></svg>
+            <span class="fic__count" data-fic-count>14</span>
+            <span class="fic__name">Gestão, Logística e Qualidade</span>
+            <span class="fic__ex">Administrativo · RH · Qualidade</span>
+          </button></li>
+          <li data-reveal><button type="button" class="fic__card card-hover" data-area="gas" aria-haspopup="dialog">
+            <svg class="icon fic__icon" aria-hidden="true"><use href="#i-flame"/></svg>
+            <span class="fic__count" data-fic-count>5</span>
+            <span class="fic__name">Gás e Energia</span>
+            <span class="fic__ex">Gasista · Tubulações · Aquecedor solar</span>
+          </button></li>
+          <li data-reveal><button type="button" class="fic__card card-hover" data-area="seguranca" aria-haspopup="dialog">
+            <svg class="icon fic__icon" aria-hidden="true"><use href="#i-shield"/></svg>
+            <span class="fic__count" data-fic-count>4</span>
+            <span class="fic__name">Segurança do Trabalho</span>
+            <span class="fic__ex">NR-10 · NR-35 · SEP</span>
+          </button></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== 05 COMO INVESTIR ========== -->
+    <section class="section section--white" id="investir" aria-labelledby="investir-title">
+      <div class="container">
+        <div data-reveal>
+          <p class="eyebrow">05 — Como investir</p>
+          <h2 class="title" id="investir-title">
+            <span class="t-strong">QUATRO FORMAS</span>
+            <span class="t-light">de crescer com a escola.</span>
+          </h2>
+        </div>
+        <ol class="invest" data-stagger>
+          <li class="invest__card card-hover" data-reveal>
+            <span class="invest__num">01</span>
+            <svg class="icon invest__icon" aria-label="Ícone de pessoas"><use href="#i-users"/></svg>
+            <h3 class="invest__title">Contrate aprendizes</h3>
+            <p>Cumpra a cota de aprendizagem com alunos já em formação técnica.</p>
+            <a href="#contato" class="link-arrow" data-interest="Contratar aprendizes">Quero aprendizes <span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+          <li class="invest__card card-hover" data-reveal>
+            <span class="invest__num">02</span>
+            <svg class="icon invest__icon" aria-label="Ícone de laboratório"><use href="#i-robot"/></svg>
+            <h3 class="invest__title">Patrocine um laboratório</h3>
+            <p>Equipamentos de ponta com a sua marca, usados todos os dias por quem vai trabalhar na indústria.</p>
+            <a href="#contato" class="link-arrow" data-interest="Patrocinar laboratório">Quero patrocinar <span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+          <li class="invest__card card-hover" data-reveal>
+            <span class="invest__num">03</span>
+            <svg class="icon invest__icon" aria-label="Ícone de quadro de aula"><use href="#i-board"/></svg>
+            <h3 class="invest__title">Treine sua equipe</h3>
+            <p>Turmas FIC sob medida, na escola ou na sua empresa.</p>
+            <a href="#contato" class="link-arrow" data-interest="Treinamento da equipe">Quero treinar <span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+          <li class="invest__card card-hover" data-reveal>
+            <span class="invest__num">04</span>
+            <svg class="icon invest__icon" aria-label="Ícone de capelo de formatura"><use href="#i-cap"/></svg>
+            <h3 class="invest__title">Contrate formados</h3>
+            <p>Banco de talentos por curso e perfil, pronto para a sua vaga.</p>
+            <a href="#contato" class="link-arrow" data-interest="Contratar aprendizes">Quero contratar <span class="arrow" aria-hidden="true">→</span></a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== INFRAESTRUTURA ========== -->
+    <section class="section section--white section--tight" id="infraestrutura" aria-label="Infraestrutura">
+      <div class="container">
+        <div class="infra" data-stagger>
+          <figure class="infra__item infra__item--wide" data-reveal>
+            <div class="infra__img" data-img>
+              <img src="assets/img/laboratorio-robotica.png" alt="Instrutor e aluna programando um robô industrial no laboratório de robótica da escola" loading="lazy">
+            </div>
+            <figcaption class="tag">Laboratório de robótica industrial</figcaption>
+          </figure>
+          <figure class="infra__item" data-reveal>
+            <div class="infra__img" data-img>
+              <img src="assets/img/fachada.png" alt="Fachada histórica do prédio da Escola SENAI Roberto Simonsen na Rua Monsenhor Andrade" loading="lazy">
+            </div>
+            <figcaption class="tag">Nosso prédio · Rua Monsenhor Andrade, 298</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 06 OLIMPÍADA ========== -->
+    <section class="section section--dark pattern-dots olymp" id="olimpiada" aria-labelledby="olimpiada-title">
+      <div class="olymp__hatch pattern-hatch" aria-hidden="true"></div>
+      <div class="container">
+        <div class="olymp__head">
+          <div data-reveal>
+            <p class="eyebrow eyebrow--tag">06 — Olimpíada do Conhecimento</p>
+            <h2 class="title title--inverse" id="olimpiada-title">
+              <span class="t-strong">VISIBILIDADE MUNDIAL</span>
+              <span class="t-light">no maior palco técnico do planeta.</span>
+            </h2>
+            <p class="lead lead--inverse">O Brasil está entre as maiores potências da educação profissional do mundo, e a Roberto Simonsen ajuda a formar quem sobe ao pódio. Associe sua marca a esse resultado.</p>
+            <a href="https://maybecher.github.io/team_101/index.html" class="btn btn--white" target="_blank" rel="noopener"><span>Team 1.01 →</span></a>
+          </div>
+        </div>
+
+        <figure class="olymp__banner" data-reveal data-img>
+          <img src="assets/img/worldskills-brasil.png" alt="Competidor brasileiro comemorando no palco da WorldSkills Brasil" loading="lazy">
+        </figure>
+
+        <dl class="kpis kpis--olymp" data-stagger>
+          <div class="kpi" data-reveal><dt class="kpi__value"><span data-count="89">89</span></dt><dd class="kpi__label">países no movimento WorldSkills</dd></div>
+          <div class="kpi" data-reveal><dt class="kpi__value"><span data-count="1.4" data-decimals="1" data-suffix=" mil">1,4 mil</span></dt><dd class="kpi__label">competidores de 70 países em Xangai 2026</dd></div>
+          <div class="kpi" data-reveal><dt class="kpi__value"><span data-count="250" data-suffix=" mil">250 mil</span></dt><dd class="kpi__label">pessoas impactadas em Lyon 2024</dd></div>
+          <div class="kpi" data-reveal><dt class="kpi__value"><span data-count="900" data-suffix="+">900+</span></dt><dd class="kpi__label">jornalistas credenciados de 44 países</dd></div>
+        </dl>
+
+        <div class="olymp__grid">
+          <figure class="chart podium-chart" data-reveal data-chart>
+            <figcaption class="chart__title">Brasil no ranking geral da WorldSkills</figcaption>
+            <div class="podium">
+              <div class="podium__col" style="--h:100" tabindex="0" data-tip="2015 · São Paulo: Brasil em 1º lugar geral"><span class="podium__rank">1º</span><span class="podium__bar"></span><span class="podium__year">2015</span><span class="podium__city">São Paulo</span></div>
+              <div class="podium__col" style="--h:78" tabindex="0" data-tip="2017 · Abu Dhabi: Brasil em 2º lugar geral"><span class="podium__rank">2º</span><span class="podium__bar"></span><span class="podium__year">2017</span><span class="podium__city">Abu Dhabi</span></div>
+              <div class="podium__col" style="--h:58" tabindex="0" data-tip="2019 · Kazan: Brasil em 3º lugar geral"><span class="podium__rank">3º</span><span class="podium__bar"></span><span class="podium__year">2019</span><span class="podium__city">Kazan</span></div>
+              <div class="podium__col" style="--h:78" tabindex="0" data-tip="2024 · Lyon: Brasil em 2º lugar geral"><span class="podium__rank">2º</span><span class="podium__bar"></span><span class="podium__year">2024</span><span class="podium__city">Lyon</span></div>
+              <div class="podium__col podium__col--hl" style="--h:78" tabindex="0" data-tip="2026 · Xangai: Brasil em 2º lugar geral, atrás só da China"><span class="podium__rank">2º</span><span class="podium__bar"></span><span class="podium__year">2026</span><span class="podium__city">Xangai</span></div>
+            </div>
+          </figure>
+
+          <div class="olymp__cards">
+            <div class="mcard mcard--red" data-reveal>
+              <p class="mcard__kicker">Xangai 2026</p>
+              <p class="mcard__big">2º lugar geral</p>
+              <p>Atrás só da China, com <strong>8 medalhas</strong> e <strong>29 de excelência</strong>. A maior delegação brasileira da história: <strong>71 jovens</strong>.</p>
+            </div>
+            <div class="mcard mcard--white" data-reveal>
+              <p class="mcard__big"><span data-count="138">138</span></p>
+              <p>medalhas do Brasil na história da WorldSkills.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="olymp__grid olymp__grid--2">
+          <div class="fame" data-reveal>
+            <h3 class="sub-title">Hall da fama da unidade</h3>
+            <ol class="fame__list">
+              <li><span class="fame__year">2013</span><span>Ouro mundial em Leipzig, conquistado por ex-aluno</span></li>
+              <li><span class="fame__year">2013</span><span>16 medalhas no São Paulo Skills</span></li>
+              <li><span class="fame__year">2015</span><span>Aluno do técnico em Mecânica entre os medalhistas</span></li>
+              <li><span class="fame__year">2019</span><span>Prata em Engenharia de Moldes para Polímeros</span></li>
+            </ol>
+          </div>
+
+          <div class="champ" data-reveal data-chart>
+            <p class="champ__kicker">WorldSkills Brasil 2025</p>
+            <p class="champ__title">SENAI-SP campeão com <span data-count="42">42</span> medalhas</p>
+            <div class="stack" role="img" aria-label="42 medalhas: 25 de ouro, 9 de prata, 6 de bronze e 2 de excelência">
+              <span class="stack__seg stack__seg--gold" style="--w:25" data-tip="25 medalhas de ouro" tabindex="0"></span>
+              <span class="stack__seg stack__seg--silver" style="--w:9" data-tip="9 medalhas de prata" tabindex="0"></span>
+              <span class="stack__seg stack__seg--bronze" style="--w:6" data-tip="6 medalhas de bronze" tabindex="0"></span>
+              <span class="stack__seg stack__seg--exc" style="--w:2" data-tip="2 medalhas de excelência" tabindex="0"></span>
+            </div>
+            <ul class="legend">
+              <li><i class="legend__sw stack__seg--gold"></i>25 ouro</li>
+              <li><i class="legend__sw stack__seg--silver"></i>9 prata</li>
+              <li><i class="legend__sw stack__seg--bronze"></i>6 bronze</li>
+              <li><i class="legend__sw stack__seg--exc"></i>2 excelência</li>
+            </ul>
+          </div>
+        </div>
+
+        <h3 class="sub-title sub-title--spaced" data-reveal>O retorno para a sua marca</h3>
+        <ul class="returns" data-stagger>
+          <li class="return card-hover" data-reveal>
+            <svg class="icon return__icon" aria-label="Ícone de transmissão"><use href="#i-broadcast"/></svg>
+            <h4 class="return__title">Mídia nacional e internacional</h4>
+            <p>Sua marca presente na cobertura de um evento acompanhado em dezenas de países.</p>
+          </li>
+          <li class="return card-hover" data-reveal>
+            <svg class="icon return__icon" aria-label="Ícone de medalha"><use href="#i-award"/></svg>
+            <h4 class="return__title">Selo de excelência técnica</h4>
+            <p>Associação direta a quem vence no padrão mundial de qualidade.</p>
+          </li>
+          <li class="return card-hover" data-reveal>
+            <svg class="icon return__icon" aria-label="Ícone de estrela"><use href="#i-star"/></svg>
+            <h4 class="return__title">Talentos em primeira mão</h4>
+            <p>Acesso antecipado aos melhores competidores e formados.</p>
+          </li>
+          <li class="return card-hover" data-reveal>
+            <svg class="icon return__icon" aria-label="Ícone de cubo 3D"><use href="#i-cube"/></svg>
+            <h4 class="return__title">Tecnologia em vitrine</h4>
+            <p>Seus equipamentos e soluções em uso no maior palco técnico do planeta.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== PARCEIROS ========== -->
+    <section class="section section--white section--tight" id="parceiros" aria-labelledby="parceiros-title">
+      <div class="container">
+        <p class="eyebrow" id="parceiros-title" data-reveal>Empresas parceiras</p>
+        <ul class="partners" data-stagger>
+          <li class="partner" data-reveal>[LOGO]</li>
+          <li class="partner" data-reveal>[LOGO]</li>
+          <li class="partner" data-reveal>[LOGO]</li>
+          <li class="partner" data-reveal>[LOGO]</li>
+          <li class="partner" data-reveal>[LOGO]</li>
+          <li class="partner" data-reveal>[LOGO]</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ========== CONTATO ========== -->
+    <section class="section contact" id="contato" aria-labelledby="contato-title">
+      <div class="contact__ticks pattern-ticks pattern-ticks--light" aria-hidden="true"></div>
+      <div class="container contact__grid">
+        <div data-reveal>
+          <h2 class="title title--inverse" id="contato-title">
+            <span class="t-strong">VAMOS CONVERSAR?</span>
+            <span class="t-light">Sua empresa e a escola, juntas.</span>
+          </h2>
+          <ul class="contact__info">
+            <li><svg class="icon" aria-label="Endereço"><use href="#i-pin"/></svg>Rua Monsenhor Andrade, 298 · Brás · São Paulo</li>
+            <li><svg class="icon" aria-label="Telefone"><use href="#i-phone"/></svg><a href="tel:+551133225000">(11) 3322-5000</a></li>
+          </ul>
+        </div>
+
+        <!--
+          FORMULÁRIO SEM BACKEND
+          Para receber os envios de verdade, crie um formulário no Formspree (https://formspree.io)
+          e troque o action abaixo por "https://formspree.io/f/SEU_ID". Depois, em js/main.js,
+          procure "ENVIO DO FORMULÁRIO" e descomente o bloco com fetch().
+        -->
+        <form class="form" id="contact-form" action="#" method="post" novalidate data-reveal>
+          <div class="form__field">
+            <label for="f-empresa">Empresa</label>
+            <input id="f-empresa" name="empresa" type="text" autocomplete="organization" required aria-describedby="e-empresa">
+            <p class="form__error" id="e-empresa" aria-live="polite"></p>
+          </div>
+          <div class="form__field">
+            <label for="f-email">E-mail corporativo</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+            <p class="form__error" id="e-email" aria-live="polite"></p>
+          </div>
+          <div class="form__field">
+            <label for="f-interesse">Interesse</label>
+            <select id="f-interesse" name="interesse" required aria-describedby="e-interesse">
+              <option value="">Selecione</option>
+              <option>Contratar aprendizes</option>
+              <option>Patrocinar laboratório</option>
+              <option>Treinamento da equipe</option>
+              <option>Apoiar a Olimpíada</option>
+            </select>
+            <p class="form__error" id="e-interesse" aria-live="polite"></p>
+          </div>
+          <button type="submit" class="btn btn--black"><span>Enviar</span></button>
+          <div class="form__success" role="status" tabindex="-1" hidden>
+            <p class="form__success-title">Mensagem recebida!</p>
+            <p>Obrigado pelo interesse. Nossa equipe de relacionamento com empresas entrará em contato em breve.</p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== RODAPÉ ========== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <span class="brand__logo" data-img><img src="assets/img/senai-logo.png" alt="Logo SENAI" width="96" height="30" loading="lazy"></span>
+      <p class="footer__name">Escola e Faculdade de Tecnologia SENAI Roberto Simonsen</p>
+      <p class="footer__org">SENAI-SP</p>
+    </div>
+  </footer>
+
+  <!-- ========== MODAL FIC ========== -->
+  <div class="modal" id="fic-modal" hidden>
+    <div class="modal__overlay" data-close></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <button type="button" class="modal__close" data-close aria-label="Fechar">×</button>
+      <p class="eyebrow" id="modal-count"></p>
+      <h3 class="modal__title" id="modal-title"></h3>
+      <ol class="modal__list" id="modal-list"></ol>
+      <a href="#contato" class="btn btn--red modal__cta" data-close data-interest="Treinamento da equipe"><span>Solicitar turma in company →</span></a>
+    </div>
+  </div>
+
+  <div class="tooltip" role="tooltip" aria-hidden="true"></div>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
