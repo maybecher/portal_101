@@ -685,9 +685,10 @@ body.no-scroll { overflow: hidden; }
 .comp .fact dd { font-size: 13px; }
 .path__node { margin-bottom: 16px; }
 .path__title { margin-bottom: 12px; }
-.comp .impact { gap: 32px; margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--gray-1); }
-.comp .impact__item { display: flex; gap: 16px; background: none; border: 0; padding: 0; overflow: visible; }
-.comp .impact__item::before { display: none; }
+.comp .impact { gap: 20px; margin-top: 8px; }
+.comp .impact__item { display: flex; gap: 16px; background: var(--black-3); border: 1px solid var(--gray-1); padding: 26px 24px; transition: opacity .7s var(--ease) var(--d, 0ms), border-color .3s, transform .5s var(--ease); }
+.comp .impact__item:hover { border-color: var(--red); transform: translateY(-4px); }
+.comp .impact__item::before { display: block; }
 .comp .impact__icon { width: 30px; height: 30px; margin: 2px 0 0; }
 .comp .impact__title { font-size: 16px; margin-bottom: 4px; }
 .comp .impact__item p { font-size: 14px; }
