@@ -1,7 +1,17 @@
 /* ==========================================================================
-   Portal de Parcerias — Escola SENAI Roberto Simonsen
+   SENAI Roberto Simonsen para Empresas
    JavaScript puro, sem dependências.
    ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   CONTATO — preencha para exibir WhatsApp e e-mail na seção de contato.
+   Deixe vazio ('') para esconder.
+   whatsapp: só números com DDI e DDD, ex.: '5511999999999'
+   -------------------------------------------------------------------------- */
+const CONTATO = {
+  whatsapp: '',
+  email: ''
+};
 
 /* --------------------------------------------------------------------------
    CURSOS FIC — edite aqui.
@@ -110,7 +120,7 @@ const FIC_AREAS = [
   const $$ = (s, ctx = document) => Array.from(ctx.querySelectorAll(s));
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- Imagens ausentes: mostra fundo neutro em vez de ícone quebrado ---------- */
+  /* ---------- Imagens ausentes: fundo neutro em vez de ícone quebrado ---------- */
   $$('[data-img] img').forEach(img => {
     const holder = img.closest('[data-img]');
     const fail = () => holder.classList.add('img-missing');
@@ -118,39 +128,52 @@ const FIC_AREAS = [
     img.addEventListener('error', fail);
   });
 
+  /* ---------- Contatos opcionais ---------- */
+  if (CONTATO.whatsapp) {
+    const li = $('[data-contact="whatsapp"]');
+    const a = $('a', li);
+    const digits = CONTATO.whatsapp.replace(/\D/g, '');
+    a.href = 'https://wa.me/' + digits + '?text=' +
+      encodeURIComponent('Olá! Sou de uma empresa e gostaria de falar sobre as soluções do SENAI Roberto Simonsen.');
+    const local = digits.replace(/^55/, '');
+    a.textContent = local.length === 11
+      ? '(' + local.slice(0, 2) + ') ' + local.slice(2, 7) + '-' + local.slice(7)
+      : CONTATO.whatsapp;
+    li.hidden = false;
+  }
+  if (CONTATO.email) {
+    const li = $('[data-contact="email"]');
+    const a = $('a', li);
+    a.href = 'mailto:' + CONTATO.email;
+    a.textContent = CONTATO.email;
+    li.hidden = false;
+  }
+
   /* ---------- Sincroniza contagens FIC com o array ---------- */
   const ficMap = Object.fromEntries(FIC_AREAS.map(a => [a.id, a]));
-  let ficTotal = 0;
-  FIC_AREAS.forEach(a => { ficTotal += a.cursos.length; });
+  const ficTotal = FIC_AREAS.reduce((sum, a) => sum + a.cursos.length, 0);
   $$('.fic__card').forEach(card => {
     const area = ficMap[card.dataset.area];
     if (!area) return;
     const n = area.cursos.length;
-    const el = $('[data-fic-count]', card);
-    el.textContent = n;
-    el.dataset.count = n;
+    $('[data-fic-count]', card).textContent = n;
     card.setAttribute('aria-label', `${area.nome}: ${n} cursos. Ver lista completa`);
   });
-  const totalEl = $('[data-fic-total]');
-  if (totalEl) { totalEl.dataset.count = ficTotal; totalEl.textContent = ficTotal; }
-  const areasEl = $('[data-fic-areas]');
-  if (areasEl) areasEl.textContent = FIC_AREAS.length;
+  $$('[data-fic-total]').forEach(el => {
+    el.textContent = ficTotal;
+    if (el.dataset.count) el.dataset.count = ficTotal;
+  });
+  $$('[data-fic-areas]').forEach(el => { el.textContent = FIC_AREAS.length; });
 
-  /* ---------- Header, barra de progresso e parallax (um único rAF) ---------- */
+  /* ---------- Header e barra de progresso ---------- */
   const header = $('.header');
   const bar = $('.progress__bar');
-  const parallax = $('.hero__parallax');
-  const hero = $('.hero');
   let ticking = false;
-
   function onScroll() {
     const y = window.scrollY;
     const max = document.documentElement.scrollHeight - window.innerHeight;
     bar.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
-    header.classList.toggle('is-scrolled', y > 40);
-    if (!reduceMotion && parallax && y < hero.offsetHeight) {
-      parallax.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
-    }
+    header.classList.toggle('is-scrolled', y > 24);
     ticking = false;
   }
   window.addEventListener('scroll', () => {
@@ -172,17 +195,20 @@ const FIC_AREAS = [
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
   });
-  window.matchMedia('(min-width: 981px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
+  window.matchMedia('(min-width: 961px)').addEventListener('change', e => { if (e.matches) setMenu(false); });
 
-  /* ---------- Scroll spy ---------- */
+  /* ---------- Scroll spy (subseções de soluções acendem "Soluções") ---------- */
   const links = $$('.nav__link');
-  const linkFor = id => links.find(l => l.getAttribute('href') === '#' + id);
+  const groups = { aprendizes: 'solucoes', tecnicos: 'solucoes', treinamento: 'solucoes', servicos: 'solucoes' };
   const spy = new IntersectionObserver(entries => {
     entries.forEach(entry => {
       if (!entry.isIntersecting) return;
-      links.forEach(l => { l.classList.remove('is-active'); l.removeAttribute('aria-current'); });
-      const link = linkFor(entry.target.id);
-      if (link) { link.classList.add('is-active'); link.setAttribute('aria-current', 'true'); }
+      const id = groups[entry.target.id] || entry.target.id;
+      links.forEach(l => {
+        const on = l.getAttribute('href') === '#' + id;
+        l.classList.toggle('is-active', on);
+        if (on) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current');
+      });
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   $$('main section[id]').forEach(s => spy.observe(s));
@@ -190,42 +216,29 @@ const FIC_AREAS = [
   /* ---------- Contadores ---------- */
   function format(value, el) {
     const dec = parseInt(el.dataset.decimals || '0', 10);
-    const group = el.dataset.group !== 'false';
-    const num = value.toLocaleString('pt-BR', {
-      minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: group
-    });
+    const num = value.toLocaleString('pt-BR', { minimumFractionDigits: dec, maximumFractionDigits: dec });
     return (el.dataset.prefix || '') + num + (el.dataset.suffix || '');
   }
   function runCounter(el) {
-    if (el.dataset.done) return;
-    el.dataset.done = '1';
     const target = parseFloat(el.dataset.count);
-    if (reduceMotion) { el.textContent = format(target, el); return; }
-    const duration = target > 999 ? 2000 : 1600;
     const start = performance.now();
     const step = now => {
-      const t = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - t, 3);
-      el.textContent = format(target * eased, el);
+      const t = Math.min((now - start) / 1400, 1);
+      el.textContent = format(target * (1 - Math.pow(1 - t, 3)), el);
       if (t < 1) requestAnimationFrame(step);
     };
-    el.textContent = format(0, el);
     requestAnimationFrame(step);
   }
 
-  /* ---------- Reveal + stagger + gráficos + contadores ---------- */
+  /* ---------- Reveal + stagger + contadores ---------- */
   $$('[data-stagger]').forEach(group => {
     $$('[data-reveal]', group).forEach((el, i) => el.style.setProperty('--d', `${i * 80}ms`));
   });
-
-  const counters = $$('[data-count]');
-  const charts = $$('[data-chart]');
   const reveals = $$('[data-reveal]');
+  const counters = $$('[data-count]');
 
   if (reduceMotion || !('IntersectionObserver' in window)) {
     reveals.forEach(el => el.classList.add('is-visible'));
-    charts.forEach(el => el.classList.add('is-in'));
-    counters.forEach(el => { el.dataset.done = '1'; el.textContent = format(parseFloat(el.dataset.count), el); });
   } else {
     const revealObs = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
@@ -236,16 +249,6 @@ const FIC_AREAS = [
     }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
     reveals.forEach(el => revealObs.observe(el));
 
-    const chartObs = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (!entry.isIntersecting) return;
-        // pequeno atraso para o card terminar de entrar antes do gráfico crescer
-        setTimeout(() => entry.target.classList.add('is-in'), 250);
-        obs.unobserve(entry.target);
-      });
-    }, { threshold: 0.35 });
-    charts.forEach(el => chartObs.observe(el));
-
     const countObs = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
@@ -253,35 +256,8 @@ const FIC_AREAS = [
         obs.unobserve(entry.target);
       });
     }, { threshold: 0.6 });
-    counters.forEach(el => {
-      el.textContent = format(0, el);
-      countObs.observe(el);
-    });
+    counters.forEach(el => { el.textContent = format(0, el); countObs.observe(el); });
   }
-
-  /* ---------- Tooltip dos gráficos ---------- */
-  const tip = $('.tooltip');
-  function placeTip(x, y) {
-    const w = tip.offsetWidth, h = tip.offsetHeight;
-    let left = x + 16, top = y - h - 14;
-    if (left + w > window.innerWidth - 8) left = x - w - 16;
-    if (top < 8) top = y + 20;
-    tip.style.transform = `translate3d(${Math.max(8, left)}px, ${top}px, 0)`;
-  }
-  function showTip(el) { tip.textContent = el.dataset.tip; tip.classList.add('is-visible'); }
-  function hideTip() { tip.classList.remove('is-visible'); }
-  $$('[data-tip]').forEach(el => {
-    el.addEventListener('mouseenter', e => { showTip(el); placeTip(e.clientX, e.clientY); });
-    el.addEventListener('mousemove', e => placeTip(e.clientX, e.clientY));
-    el.addEventListener('mouseleave', hideTip);
-    el.addEventListener('focus', () => {
-      showTip(el);
-      const r = el.getBoundingClientRect();
-      placeTip(r.left + r.width / 2, r.top);
-    });
-    el.addEventListener('blur', hideTip);
-  });
-  window.addEventListener('scroll', hideTip, { passive: true });
 
   /* ---------- Modal dos cursos FIC ---------- */
   const modal = $('#fic-modal');
@@ -289,14 +265,11 @@ const FIC_AREAS = [
   let lastFocus = null;
   let closeTimer = null;
 
-  function focusables() {
-    return $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', box);
-  }
   function openModal(area, trigger) {
     clearTimeout(closeTimer);
     lastFocus = trigger;
     $('#modal-title').textContent = area.nome;
-    $('#modal-count').textContent = `${area.cursos.length} cursos FIC`;
+    $('#modal-count').textContent = `${area.cursos.length} cursos`;
     const list = $('#modal-list');
     list.innerHTML = '';
     area.cursos.forEach(c => { const li = document.createElement('li'); li.textContent = c; list.appendChild(li); });
@@ -311,71 +284,68 @@ const FIC_AREAS = [
     closeTimer = setTimeout(() => { modal.hidden = true; }, reduceMotion ? 0 : 350);
     if (returnFocus && lastFocus) lastFocus.focus();
   }
-  $$('.fic__card').forEach(card => {
-    card.addEventListener('click', () => {
-      const area = ficMap[card.dataset.area];
-      if (area) openModal(area, card);
-    });
-  });
-  $$('[data-close]', modal).forEach(el => el.addEventListener('click', () => {
-    closeModal(!el.matches('a'));
+  $$('.fic__card').forEach(card => card.addEventListener('click', () => {
+    const area = ficMap[card.dataset.area];
+    if (area) openModal(area, card);
   }));
+  $$('[data-close]', modal).forEach(el => el.addEventListener('click', () => closeModal(!el.matches('a'))));
   modal.addEventListener('keydown', e => {
     if (e.key === 'Escape') { e.preventDefault(); closeModal(); return; }
     if (e.key !== 'Tab') return;
-    const f = focusables();
+    const f = $$('a[href], button:not([disabled])', box);
     const first = f[0], last = f[f.length - 1];
     if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
     else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
   });
 
-  /* ---------- Links que pré-selecionam o interesse no formulário ---------- */
+  /* ---------- Botões que pré-selecionam a necessidade no formulário ---------- */
   const select = $('#f-interesse');
-  $$('[data-interest]').forEach(a => a.addEventListener('click', () => {
-    select.value = a.dataset.interest;
-  }));
+  $$('[data-interest]').forEach(a => a.addEventListener('click', () => { select.value = a.dataset.interest; }));
 
   /* ---------- Formulário de contato ---------- */
   const form = $('#contact-form');
-  const FREE_DOMAINS = ['gmail.com', 'hotmail.com', 'outlook.com', 'yahoo.com', 'yahoo.com.br',
-    'bol.com.br', 'uol.com.br', 'live.com', 'icloud.com', 'terra.com.br'];
+  const fields = $$('input, select, textarea', form);
 
   function setError(input, msg) {
-    const err = $('#' + input.getAttribute('aria-describedby'));
-    err.textContent = msg;
+    $('#' + input.getAttribute('aria-describedby')).textContent = msg;
     input.setAttribute('aria-invalid', msg ? 'true' : 'false');
     return !msg;
   }
   function validate(input) {
     const v = input.value.trim();
-    if (input.name === 'empresa') {
-      return setError(input, v.length < 2 ? 'Informe o nome da empresa.' : '');
+    switch (input.name) {
+      case 'nome': return setError(input, v.length < 2 ? 'Informe seu nome.' : '');
+      case 'empresa': return setError(input, v.length < 2 ? 'Informe o nome da empresa.' : '');
+      case 'email':
+        if (!v) return setError(input, 'Informe seu e-mail.');
+        return setError(input, /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'Digite um e-mail válido.');
+      case 'telefone': {
+        const d = v.replace(/\D/g, '');
+        return setError(input, d.length < 10 || d.length > 11 ? 'Informe um telefone com DDD.' : '');
+      }
+      case 'interesse': return setError(input, v ? '' : 'Selecione uma opção.');
+      default: return true;
     }
-    if (input.name === 'email') {
-      if (!v) return setError(input, 'Informe seu e-mail corporativo.');
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return setError(input, 'Digite um e-mail válido.');
-      const domain = v.split('@')[1].toLowerCase();
-      if (FREE_DOMAINS.includes(domain)) return setError(input, 'Use o e-mail da empresa (não pessoal).');
-      return setError(input, '');
-    }
-    if (input.name === 'interesse') {
-      return setError(input, !v ? 'Selecione um interesse.' : '');
-    }
-    return true;
   }
-  const fields = $$('input, select', form);
   fields.forEach(f => {
     f.addEventListener('blur', () => { if (f.value) validate(f); });
     f.addEventListener('input', () => { if (f.getAttribute('aria-invalid') === 'true') validate(f); });
   });
 
+  // Máscara de telefone: (11) 90000-0000
+  const tel = $('#f-telefone');
+  tel.addEventListener('input', () => {
+    let d = tel.value.replace(/\D/g, '').slice(0, 11);
+    if (d.length > 10) d = `(${d.slice(0, 2)}) ${d.slice(2, 7)}-${d.slice(7)}`;
+    else if (d.length > 6) d = `(${d.slice(0, 2)}) ${d.slice(2, 6)}-${d.slice(6)}`;
+    else if (d.length > 2) d = `(${d.slice(0, 2)}) ${d.slice(2)}`;
+    tel.value = d;
+  });
+
   form.addEventListener('submit', async e => {
     e.preventDefault();
     const results = fields.map(validate);
-    if (results.includes(false)) {
-      fields[results.indexOf(false)].focus();
-      return;
-    }
+    if (results.includes(false)) { fields[results.indexOf(false)].focus(); return; }
 
     /* ===== ENVIO DO FORMULÁRIO =====
        Sem backend por enquanto. Para enviar de verdade (ex.: Formspree):
@@ -385,9 +355,7 @@ const FIC_AREAS = [
 
     try {
       const res = await fetch(form.action, {
-        method: 'POST',
-        body: new FormData(form),
-        headers: { Accept: 'application/json' }
+        method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' }
       });
       if (!res.ok) throw new Error('Falha no envio');
     } catch (err) {
